@@ -2,7 +2,7 @@ workflows:
   android-unsigned-release:
     name: Android Unsigned Release APK
     max_build_duration: 60
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     environment:
       java: 11 # Recommended for 4-year-old Android projects; change to 8 or 17 if needed
     scripts:
