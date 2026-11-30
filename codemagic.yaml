@@ -1,0 +1,19 @@
+workflows:
+  android-unsigned-release:
+    name: Android Unsigned Release APK
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      java: 11 # Recommended for 4-year-old Android projects; change to 8 or 17 if needed
+    scripts:
+      - name: Set Android SDK location
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/local.properties"
+      - name: Make gradlew executable
+        script: |
+          chmod +x gradlew
+      - name: Build Unsigned Release APK
+        script: |
+          ./gradlew assembleRelease
+    artifacts:
+      - app/build/outputs/apk/release/*.apk
